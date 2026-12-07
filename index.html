@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free drops</title>
+<meta name="description" content="Paste the link to my X post to unlock its skill file, prompts and setup." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="config.js"></script>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || (window.SITE && SITE.theme) || "ocean";</script>
+<style>
+
+  /* ── THEMES: pick one in config.js → theme: "ocean" | "grape" | "cream" ── */
+  :root, [data-theme="ocean"] {
+    --bg: #0a1a33;
+    --bg-glow: #1d4f8c;
+    --bg-mid: #0d2244;
+    --card: rgba(16, 38, 72, .78);
+    --card-2: rgba(8, 22, 46, .7);
+    --line: #24497a;
+    --line-2: #1d3d68;
+    --field: rgba(6, 18, 40, .75);
+    --field-line: #2a5288;
+    --text: #fff;
+    --muted: #a9bfdc;
+    --dim: #7290b8;
+    --tab-on: #1f4777;
+    --mini: #24507f;
+    --mini-h: #2d5f94;
+    --cta-bg: #fff;
+    --cta-text: #0a1a33;
+    --pri-bg: #fff;
+    --pri-text: #0a1a33;
+    --pri-sub: #5a6f8c;
+    --chip-text: #cfe0f7;
+    --foot: #5677a3;
+    --ok-line: #2f7a59;
+    --green: #5ef0a0;
+    --red: #ff9b9b;
+    --code-bg: rgba(4, 12, 28, .8);
+  }
+  [data-theme="grape"] {
+    --bg: #1a0d33;
+    --bg-glow: #6b2fd1;
+    --bg-mid: #24124a;
+    --card: rgba(40, 20, 80, .72);
+    --card-2: rgba(22, 10, 48, .7);
+    --line: #4a2f86;
+    --line-2: #3b2570;
+    --field: rgba(18, 8, 40, .75);
+    --field-line: #573a9a;
+    --text: #fff;
+    --muted: #c6b6ea;
+    --dim: #9580c4;
+    --tab-on: #482b85;
+    --mini: #4e3290;
+    --mini-h: #5d3ea8;
+    --cta-bg: #fff;
+    --cta-text: #1a0d33;
+    --pri-bg: #fff;
+    --pri-text: #1a0d33;
+    --pri-sub: #6e5c96;
+    --chip-text: #e4d9ff;
+    --foot: #7d68ad;
+    --ok-line: #3d8a66;
+    --green: #6ff5ad;
+    --red: #ffa3a3;
+    --code-bg: rgba(12, 5, 28, .8);
+  }
+  [data-theme="cream"] {
+    --bg: #f4efe6;
+    --bg-glow: #ffe1b8;
+    --bg-mid: #f6f0e6;
+    --card: #fffdf9;
+    --card-2: #f3ede2;
+    --line: #e4dccd;
+    --line-2: #e8e0d2;
+    --field: #faf6ef;
+    --field-line: #ddd3c1;
+    --text: #17130e;
+    --muted: #6b6256;
+    --dim: #998f80;
+    --tab-on: #ffffff;
+    --mini: #ece4d6;
+    --mini-h: #e2d8c6;
+    --cta-bg: #17130e;
+    --cta-text: #fff;
+    --pri-bg: #17130e;
+    --pri-text: #fff;
+    --pri-sub: #b5ab9a;
+    --chip-text: #4e463b;
+    --foot: #a99f8f;
+    --ok-line: #9fd4b3;
+    --green: #1f9d57;
+    --red: #c43c3c;
+    --code-bg: #f6f1e8;
+  }
+  :root {
+    --sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(1000px 520px at 50% -160px, var(--bg-glow) 0%, var(--bg-mid) 55%, var(--bg) 100%) no-repeat, var(--bg);
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 40px 16px 56px;
+  }
+  @media (min-height: 760px) { body { padding-top: 9vh; } }
+  .wrap { width: 100%; max-width: 440px; }
+
+  /* header */
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .who { display: flex; align-items: center; gap: 11px; }
+  .av { width: 38px; height: 38px; border-radius: 50%; background: var(--mini); border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: var(--text); }
+  .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nm { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 5px; line-height: 1.2; }
+  .nm svg { width: 16px; height: 16px; }
+  .hd { color: var(--dim); font-size: 13px; line-height: 1.3; }
+  .chip { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--chip-text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; background: var(--card-2); white-space: nowrap; }
+
+  /* card */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 26px 22px 28px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+  h1 { font-size: 30px; line-height: 1.08; letter-spacing: -.035em; font-weight: 800; margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 22px; }
+
+  /* steps */
+  .tabs { display: flex; gap: 4px; padding: 4px; background: var(--card-2); border: 1px solid var(--line-2); border-radius: 14px; margin-bottom: 20px; }
+  .tab { flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: var(--dim); padding: 9px 6px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .tab.on { background: var(--tab-on); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .tab.on i { background: var(--muted); }
+  .tab.done { color: var(--green); }
+  .tab.done i { background: var(--green); }
+
+  .hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 16px; }
+  .hint b { color: var(--text); font-weight: 700; }
+
+  .field { display: flex; align-items: center; gap: 8px; background: var(--field); border: 1px solid var(--field-line); border-radius: 15px; padding: 6px 6px 6px 14px; transition: border-color .15s; }
+  .field:focus-within { border-color: var(--dim); }
+  .field.bad { border-color: var(--red); }
+  .field input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font-family: var(--mono); font-size: 13px; padding: 9px 0; }
+  .field input::placeholder { color: var(--dim); }
+  .mini { background: var(--mini); color: var(--text); border: 0; border-radius: 10px; padding: 9px 13px; font: 700 13px var(--sans); cursor: pointer; }
+  .mini:hover { background: var(--mini-h); }
+  .err { color: var(--red); font-size: 12.5px; margin: 9px 2px 0; min-height: 0; display: none; }
+  .err.show { display: block; }
+
+  .cta { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 14px; background: var(--cta-bg); color: var(--cta-text); border: 0; border-radius: 15px; height: 50px; font: 600 15.5px var(--sans); cursor: pointer; transition: opacity .15s, transform .05s; }
+  .cta:active { transform: scale(.99); }
+  .cta[disabled] { opacity: .35; cursor: not-allowed; }
+
+  /* follow step */
+  .act { display: flex; align-items: center; gap: 12px; width: 100%; text-decoration: none; color: var(--text); background: var(--field); border: 1px solid var(--field-line); border-radius: 15px; padding: 13px 14px; margin-bottom: 10px; cursor: pointer; text-align: left; font-family: var(--sans); }
+  .act:hover { border-color: var(--dim); }
+  .act .ic { width: 34px; height: 34px; border-radius: 10px; background: #111; display: grid; place-items: center; flex: none; }
+  .act .ic svg { width: 16px; height: 16px; }
+  .act .tx { flex: 1; }
+  .act .t1 { font-weight: 700; font-size: 14.5px; }
+  .act .t2 { color: var(--dim); font-size: 12.5px; margin-top: 2px; }
+  .act .st { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: .06em; }
+  .act.ok { border-color: var(--ok-line); }
+  .act.ok .st { color: var(--green); }
+
+  /* unlocked */
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 14px; }
+  .unl { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--green); display: flex; align-items: center; gap: 7px; }
+  .unl i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .link { color: var(--dim); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; font-family: var(--sans); padding: 0; }
+  .link:hover { color: var(--muted); }
+  .dl { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 15px; padding: 14px 17px; margin-bottom: 10px; }
+  .dl:hover { border-color: var(--dim); }
+  .dl .t1 { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+  .dl .t2 { color: var(--dim); font-size: 12.5px; margin-top: 2px; }
+  .dl svg { width: 15px; height: 15px; flex: none; }
+  .dl.pri { background: var(--pri-bg); color: var(--pri-text); border-color: var(--pri-bg); }
+  .dl.pri .t2 { color: var(--pri-sub); }
+
+  .acc { border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+  .acc summary { list-style: none; cursor: pointer; padding: 15px 17px; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary .car { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--text); transition: transform .15s; }
+  .acc[open] summary .car { transform: rotate(180deg); }
+  .acc ol { list-style: none; margin: 0; padding: 18px 17px 6px; border-top: 1px solid var(--line); counter-reset: s; }
+  .acc li { counter-increment: s; position: relative; padding-left: 26px; margin-bottom: 15px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .acc li::before { content: counter(s) "."; position: absolute; left: 0; top: 1px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .acc li b { color: var(--text); font-weight: 700; }
+  .code { position: relative; margin-top: 10px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 12px; padding: 13px 76px 13px 13px; font-family: var(--mono); font-size: 12.5px; font-weight: 700; line-height: 1.6; color: var(--text); word-break: break-word; }
+  .code .mini { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); padding: 7px 11px; font-size: 12.5px; }
+
+  .foot { text-align: center; color: var(--foot); font-size: 12.5px; margin-top: 22px; }
+  .hide { display: none !important; }
+  .fade { animation: f .25s ease; }
+  @keyframes f { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="who">
+      <div class="av" id="av"></div>
+      <div>
+        <div class="nm" id="nm"></div>
+        <div class="hd" id="hd"></div>
+      </div>
+    </div>
+    <div class="chip" id="chip"></div>
+  </div>
+
+  <!-- STEP 1 + 2 -->
+  <div class="card fade" id="gate">
+    <h1>Which skill do you want?</h1>
+    <p class="sub">Paste the link to my X post below to unlock its exact skill file, prompts, and setup.</p>
+
+    <div class="tabs" id="tabs">
+      <div class="tab on" id="t1"><i></i>1. Post link</div>
+      <div class="tab" id="t2"><i></i>2. Follow</div>
+    </div>
+
+    <div id="s1">
+      <p class="hint">On my X post, tap <b>Share → Copy link</b> and paste it here. We'll pull the exact file for that post.</p>
+      <div class="field" id="field">
+        <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" />
+        <button class="mini" id="paste" type="button">Paste</button>
+      </div>
+      <div class="err" id="err"></div>
+      <button class="cta" id="go1" type="button">Continue →</button>
+    </div>
+
+    <div id="s2" class="hide">
+      <p class="hint" id="s2hint"></p>
+      <div id="acts"></div>
+      <button class="cta" id="go2" type="button" disabled>Unlock →</button>
+    </div>
+  </div>
+
+  <!-- UNLOCKED -->
+  <div class="card fade hide" id="drop">
+    <h1 id="dt"></h1>
+    <p class="sub" id="dd"></p>
+    <div class="row">
+      <span class="unl"><i></i>UNLOCKED</span>
+      <button class="link" id="again" type="button">Use another post link</button>
+    </div>
+    <div id="dls"></div>
+    <details class="acc" id="acc" open>
+      <summary><span id="st"></span><span class="car"></span></summary>
+      <ol id="steps"></ol>
+    </details>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+(function () {
+  const S = window.SITE;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const KEY = "drops:" + S.handle.toLowerCase();
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} },
+  };
+
+  const ARROW = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 2v11m0 0L3.5 8.5M8 13l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CHECK = '<svg viewBox="0 0 22 22"><path fill="#1d9bf0" d="M20.4 11c0-1.3-.8-2.5-2-3 .4-1.3.1-2.7-.8-3.6-.9-.9-2.3-1.2-3.6-.8-.5-1.2-1.7-2-3-2s-2.5.8-3 2c-1.3-.4-2.7-.1-3.6.8-.9.9-1.2 2.3-.8 3.6-1.2.5-2 1.7-2 3s.8 2.5 2 3c-.4 1.3-.1 2.7.8 3.6.9.9 2.3 1.2 3.6.8.5 1.2 1.7 2 3 2s2.5-.8 3-2c1.3.4 2.7.1 3.6-.8.9-.9 1.2-2.3.8-3.6 1.2-.5 2-1.7 2-3z"/><path fill="#fff" d="M9.6 14.6 6.3 11.3l1.3-1.3 2 2 4.8-4.9 1.3 1.3z"/></svg>';
+  const XI = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg>';
+  const TG = '<svg viewBox="0 0 24 24" fill="#29a9eb"><path d="M21.9 4.6 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9-8.2c.4-.4-.1-.6-.6-.2L6.3 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.6z"/></svg>';
+
+  // header
+  const av = $("av");
+  const initial = S.name.charAt(0).toUpperCase();
+  if (S.avatar) {
+    const img = new Image();
+    img.alt = "";
+    img.onload = () => { av.textContent = ""; av.appendChild(img); };
+    img.src = S.avatar;
+    av.textContent = initial;
+  } else av.textContent = initial;
+  $("nm").innerHTML = esc(S.name) + (S.verified ? CHECK : "");
+  $("hd").textContent = "@" + S.handle;
+  $("url").placeholder = "x.com/" + S.handle + "/status/...";
+  $("foot").textContent = "Works for any @" + S.handle + " X post or Article drop.";
+
+  // gate steps
+  const actions = [];
+  if (S.gate && S.gate.followX) actions.push({ id: "x", icon: XI, t1: "Follow @" + S.handle + " on X", t2: "So you catch the next drop", href: "https://x.com/intent/follow?screen_name=" + encodeURIComponent(S.handle) });
+  if (S.gate && S.gate.telegram) actions.push({ id: "tg", icon: TG, t1: "Join the Telegram", t2: "Updates, fixes and new files land here first", href: S.gate.telegram });
+  if (!actions.length) $("t2").classList.add("hide");
+  $("t2").lastChild.textContent = actions.length === 1 && actions[0].id === "tg" ? "2. Join" : "2. Follow";
+
+  // ── post link parsing ──
+  function parse(raw) {
+    let s = String(raw || "").trim();
+    if (!s) return { error: "Paste the link to one of my X posts first." };
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s.replace(/^\/+/, "");
+    let u;
+    try { u = new URL(s); } catch (e) { return { error: "That doesn't look like a link. Copy it from Share → Copy link." }; }
+    const host = u.hostname.replace(/^(www\.|mobile\.)/, "").toLowerCase();
+    if (!["x.com", "twitter.com"].includes(host)) return { error: "That's not an X link. Copy it from the post on X." };
+    const p = u.pathname.split("/").filter(Boolean);
+    // /handle/status/ID  /i/status/ID  /i/article/ID  /handle/article/ID  /i/web/status/ID
+    let who = null, id = null;
+    const k = p.findIndex((x) => x === "status" || x === "article" || x === "statuses");
+    if (k > -1 && p[k + 1] && /^\d{5,25}$/.test(p[k + 1])) { id = p[k + 1]; who = k > 0 ? p[k - 1] : null; }
+    if (!id) return { error: "Paste the link to a single post (it has /status/ in it)." };
+    if (who && who !== "i" && who !== "web" && who.toLowerCase() !== S.handle.toLowerCase())
+      return { error: "That post is from @" + who + ". Paste the link to my @" + S.handle + " post." };
+    return { id };
+  }
+  function dropFor(id) {
+    const d = (S.posts && S.posts[id]) || S.defaultDrop;
+    return d && S.drops[d] ? d : null;
+  }
+
+  // ── views ──
+  let pending = null;
+  function showErr(m) { $("err").textContent = m; $("err").classList.add("show"); $("field").classList.add("bad"); }
+  function clearErr() { $("err").classList.remove("show"); $("field").classList.remove("bad"); }
+
+  function toStep2() {
+    if (!actions.length) return unlock(pending);
+    $("s1").classList.add("hide");
+    $("s2").classList.remove("hide");
+    $("t1").classList.remove("on"); $("t1").classList.add("done");
+    $("t2").classList.add("on");
+    $("s2hint").innerHTML = "Post found. One last thing, then the files are yours:";
+    const done = store.get().acts || {};
+    $("acts").innerHTML = actions.map((a) =>
+      '<a class="act' + (done[a.id] ? " ok" : "") + '" data-id="' + a.id + '" href="' + esc(a.href) + '" target="_blank" rel="noopener">' +
+      '<span class="ic">' + a.icon + '</span><span class="tx"><div class="t1">' + esc(a.t1) + '</div><div class="t2">' + esc(a.t2) + '</div></span>' +
+      '<span class="st">' + (done[a.id] ? "DONE ✓" : "OPEN ↗") + "</span></a>").join("");
+    const check = () => { $("go2").disabled = !actions.every((a) => (store.get().acts || {})[a.id]); };
+    $("acts").querySelectorAll(".act").forEach((el) => el.addEventListener("click", () => {
+      const v = store.get(); v.acts = v.acts || {}; v.acts[el.dataset.id] = 1; store.set(v);
+      setTimeout(() => { el.classList.add("ok"); el.querySelector(".st").textContent = "DONE ✓"; check(); }, 1200);
+    }));
+    check();
+  }
+
+  function unlock(dropId, auto) {
+    const d = S.drops[dropId];
+    const v = store.get(); v.unlocked = v.unlocked || {}; v.unlocked[dropId] = 1; v.last = dropId; store.set(v);
+    $("gate").classList.add("hide");
+    $("drop").classList.remove("hide");
+    $("chip").textContent = d.chip || S.badge;
+    $("dt").textContent = d.title;
+    $("dd").textContent = d.description;
+    $("dls").innerHTML = d.downloads.map((f, i) =>
+      '<a class="dl' + (f.primary ? " pri" : "") + '" href="' + esc(f.file) + '" download data-i="' + i + '">' +
+      '<span><div class="t1">' + esc(f.label) + '</div><div class="t2">' + esc(f.sub || "") + "</div></span>" + ARROW + "</a>").join("");
+    $("st").textContent = d.setupTitle || "1 time setup";
+    $("steps").innerHTML = (d.setup || []).map((s) =>
+      "<li>" + s.html + (s.code ? '<div class="code"><span>' + esc(s.code) + '</span><button class="mini cp" type="button">Copy</button></div>' : "") + "</li>").join("");
+    $("steps").querySelectorAll(".cp").forEach((b) => b.addEventListener("click", () => {
+      const t = b.previousElementSibling.textContent;
+      const ok = () => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, () => fallbackCopy(t, ok)); else fallbackCopy(t, ok);
+    }));
+    // auto-start the main download on a fresh unlock
+    const first = d.downloads.findIndex((f) => f.auto);
+    if (first > -1 && !auto) {
+      const a = $("dls").querySelector('[data-i="' + first + '"]');
+      a.querySelector(".t2").textContent = "Download started. Tap here if it didn't start";
+      setTimeout(() => a.click(), 350);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function fallbackCopy(t, ok) {
+    const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ok(); } catch (e) {} ta.remove();
+  }
+
+  function reset() {
+    $("drop").classList.add("hide"); $("gate").classList.remove("hide");
+    $("s2").classList.add("hide"); $("s1").classList.remove("hide");
+    $("t1").className = "tab on"; $("t2").className = "tab" + (actions.length ? "" : " hide");
+    $("chip").textContent = S.badge; $("url").value = ""; clearErr(); $("url").focus();
+    const v = store.get(); delete v.last; store.set(v);
+  }
+
+  // ── events ──
+  $("chip").textContent = S.badge;
+  $("url").addEventListener("input", clearErr);
+  $("url").addEventListener("keydown", (e) => { if (e.key === "Enter") $("go1").click(); });
+  $("paste").addEventListener("click", async () => {
+    try { const t = await navigator.clipboard.readText(); $("url").value = t.trim(); clearErr(); }
+    catch (e) { $("url").focus(); showErr("Your browser blocked paste. Long-press the box and paste instead."); }
+  });
+  $("go1").addEventListener("click", () => {
+    const r = parse($("url").value);
+    if (r.error) return showErr(r.error);
+    const d = dropFor(r.id);
+    if (!d) return showErr("There's no file on that post yet. Paste the link to the post the drop came from.");
+    pending = d;
+    const v = store.get();
+    if (v.unlocked && v.unlocked[d]) return unlock(d, true);  // already unlocked this one before
+    toStep2();
+  });
+  $("go2").addEventListener("click", () => { if (pending) unlock(pending); });
+  $("again").addEventListener("click", reset);
+
+  // deep link: ?p=POST_ID or ?url=...  ·  returning visitor goes straight to their last drop
+  const q = new URLSearchParams(location.search);
+  const pre = q.get("url") || (q.get("p") ? "x.com/" + S.handle + "/status/" + q.get("p") : "");
+  const last = store.get().last;
+  if (pre) { $("url").value = pre; }
+  else if (last && S.drops[last]) unlock(last, true);
+})();
+</script>
+</body>
+</html>
