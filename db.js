@@ -19,7 +19,7 @@ window.DB = {
     {
       id: "self-install-reel",
       links: [
-        // "https://x.com/fuckscales/status/POST_ID",
+        "https://x.com/fuckscales/status/2130756786621980993",
       ],
       keywords: ["REEL", "INSTALL"],
 
