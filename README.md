@@ -7,19 +7,22 @@ Paste an X post link → follow on X + join Telegram → files unlock. One site 
 2. Vercel → Add New → Project → import the repo → Framework preset: **Other** → Deploy. No build step.
 
 ## Edit
-Everything lives in **config.js**:
-- `handle`, `name`, `verified`, `avatar`: your header. `avatar` pulls your X picture by default; to use your own file, put it at `assets/avatar.png` and set `avatar: "assets/avatar.png"`.
-- `gate.followX` / `gate.telegram`: the step-2 actions (set either to `false` / `""` to remove it).
-- `posts`: map each X post ID to a drop, e.g. `"1999999999999999999": "blender-mcp"`.
-- `defaultDrop`: what any other @fuckscales post unlocks (set `""` to reject unmapped posts).
-- `drops`: title, description, download buttons and setup steps for each drop. Files go in `drops/`.
+- **config.js**: site settings: `handle`, `name`, `verified`, `avatar`, `theme` (`grape` | `ocean` | `cream`), and `gate` (follow on X / Telegram step).
+- **db.js**: the database of drops. Each drop has:
+  - `links`: its X post link(s). Paste the full link; only the number at the end matters.
+  - `keywords`: words people can type instead of the link (not case sensitive). Put the keyword in your post, e.g. "type REEL".
+  - the content: title, description, downloads, and optionally `inside` (file list), `howto` (numbered steps), `prompt` (copyable install prompt), `setup` (accordion), `media` (demo video/image).
+- `fallback` in db.js: what any other @fuckscales post link unlocks (`""` to reject it).
 
 ## Add a new drop
-1. Put the files in `drops/`.
-2. Add an entry under `drops: { "my-new-drop": { ... } }` (copy the blender one).
-3. Add your post ID under `posts`.
+1. Put its files in `drops/<drop-id>/`.
+2. Copy an entry in `db.js`, give it a new `id`, its `links` and `keywords`.
+3. Push. Vercel redeploys on its own.
+
+Deep links: `/?p=POST_ID` or `/?k=KEYWORD` pre-fill the box.
 
 ## Notes
+- Keywords: case and a leading # don't matter (`reel`, `#REEL`, `Reel!` all work).
 - Links accepted: x.com / twitter.com, `/fuckscales/status/ID`, `/i/status/ID`, `/i/article/ID`, with or without `?s=` tracking bits.
 - A post from another account is rejected with a clear message.
 - Follow/join can't be verified from a static site; the buttons unlock after they're clicked (same as most drop pages).

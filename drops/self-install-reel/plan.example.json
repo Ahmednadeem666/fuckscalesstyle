@@ -1,0 +1,99 @@
+{
+  "_how": "One plan per reel. steps = the photos in order: 'photo' is the file it ends up as; 'prompt' only for a first photo made from nothing; 'edit' = only what changed since the step before; 'crop' = close-up cut from the step before (reel.py crop); 'paste' = edited close-up put back into a wide step (reel.py paste). clips = one per neighbouring pair (from/to are 0-based step indexes). Optional per clip: trim [start,end] s, speed, file. See SKILL.md.",
+  "job": "Replace a kitchen faucet",
+  "hook": [
+    "How to install",
+    "A kitchen faucet"
+  ],
+  "hook_seconds": 3.0,
+  "hook_style": "dark",
+  "music": "synth",
+  "bpm": 96,
+  "music_volume": 0.9,
+  "cover_at": 0.5,
+  "hold_end": 1.0,
+  "steps": [
+    {
+      "photo": "photos/01.png",
+      "what": "wide: sink under a window, dated chrome faucet, dish rack, sponge",
+      "prompt": "An ordinary phone photo taken by a plumber before starting a job, vertical. A small suburban kitchen: a stainless steel double sink set in a speckled grey laminate countertop under a window with daylight coming in. An old, slightly water-spotted chrome two-handle faucet sits behind the sink. A plastic dish rack on the left, a yellow sponge on the edge of the sink, a paper towel roll on the right. The camera stands about 1.5 m back at chest height, facing the sink straight on, so the whole sink, the faucet and some cabinet doors below are in frame. Slight phone-camera noise, natural white balance, lived-in, not staged. No people, no hands, no readable text, no brand logos."
+    },
+    {
+      "photo": "photos/02.png",
+      "what": "wide: dish rack and sponge gone, a folded towel and a new faucet box on the counter",
+      "edit": "the dish rack and the sponge are gone. A folded blue towel lies flat on the countertop to the left of the sink, and a closed plain white cardboard box about the size of a shoebox sits on the counter to the right of the sink."
+    },
+    {
+      "photo": "photos/03.png",
+      "what": "close-up of the old faucet (crop of 02)",
+      "crop": {
+        "cx": 0.5,
+        "top": 0.36,
+        "width": 0.52
+      },
+      "edit": ""
+    },
+    {
+      "photo": "photos/04.png",
+      "what": "close-up: old faucet gone, three holes, supply lines poking up",
+      "edit": "the old two-handle faucet is gone. In its place: three round holes in the countertop in a row behind the sink, and the ends of two braided steel supply lines stick up a few centimetres out of the middle hole. A little grime ring shows where the old faucet base sat."
+    },
+    {
+      "photo": "photos/05.png",
+      "what": "close-up: grime cleaned, deck plate covering the holes",
+      "edit": "the grime ring is gone and the countertop is clean. A brushed stainless steel deck plate now covers all three holes, sitting flat on the counter, with one round opening in its centre; the supply line ends stick up through that opening."
+    },
+    {
+      "photo": "photos/06.png",
+      "what": "close-up: new single-handle pull-down faucet standing on the plate",
+      "edit": "a new brushed stainless steel single-handle pull-down kitchen faucet stands upright on the centre of the deck plate, its tall arched spout reaching over the sink, its handle on the right side pointing back. The supply line ends are no longer visible."
+    },
+    {
+      "photo": "photos/07.png",
+      "what": "back to wide (paste 06 into 02), box gone, water running",
+      "paste": {
+        "closeup": 5,
+        "into": 1
+      },
+      "edit": "the white cardboard box on the right is gone and the folded towel on the left is gone. A thin clear stream of water runs from the new faucet's spout into the sink."
+    }
+  ],
+  "clips": [
+    {
+      "from": 0,
+      "to": 1,
+      "seconds": 5,
+      "prompt": "Handheld phone video of a kitchen sink, the camera stays still with slight natural shake. The dish rack lifts off the counter by itself and glides out of frame to the left, the yellow sponge hops off the sink edge and follows it. A folded blue towel slides in from the left and lies flat, and a closed white cardboard box slides in from the right and stops beside the sink. Nobody in the shot, no hands, no people. Real materials, realistic physics, smooth motion."
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "seconds": 5,
+      "prompt": "Handheld phone video. The camera moves slowly in toward the old chrome faucet behind the sink and stops close to it, the faucet filling the middle of the frame. Nobody in the shot, no hands, no people. Real materials, realistic physics, smooth motion."
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "seconds": 6,
+      "prompt": "Close handheld phone video of an old chrome two-handle faucet on a countertop. The two handles unscrew themselves and float up, then the whole solid faucet body lifts straight up off the counter in one rigid piece and drifts out of frame to the top. Three round holes are left behind, and the ends of two braided steel supply lines slide up a few centimetres out of the middle hole. The faucet stays rigid, metal never bends. Nobody in the shot, no hands, no people. Real materials, realistic physics, smooth motion."
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "seconds": 5,
+      "prompt": "Close handheld phone video of three holes in a countertop. The grime ring fades away as if wiped clean. A flat brushed stainless steel deck plate glides down from above, the supply line ends thread up through its centre opening, and the plate settles flat on the counter covering all three holes. The plate stays rigid and flat. Nobody in the shot, no hands, no people. Real materials, realistic physics, smooth motion."
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "seconds": 6,
+      "prompt": "Close handheld phone video of a deck plate on a countertop. A new brushed stainless steel pull-down faucet descends from above in one rigid piece, its base swallows the supply line ends, it lands upright in the centre of the plate, then gives a small quarter turn until the spout points over the sink and the handle points back on the right. Solid metal, stays straight. Nobody in the shot, no hands, no people. Real materials, realistic physics, smooth motion."
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "seconds": 6,
+      "prompt": "Handheld phone video. The camera pulls back slowly from the new faucet to show the whole sink and counter again. As it pulls back, the white box on the right and the blue towel on the left slide out of frame by themselves, the faucet handle tips up on its own and a thin clear stream of water starts running into the sink. Nobody in the shot, no hands, no people. Real materials, realistic physics, smooth motion."
+    }
+  ]
+}

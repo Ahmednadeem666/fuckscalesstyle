@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <script src="config.js"></script>
+<script src="db.js"></script>
 <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || (window.SITE && SITE.theme) || "ocean";</script>
 <style>
 
@@ -192,6 +193,28 @@
   .code { position: relative; margin-top: 10px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 12px; padding: 13px 76px 13px 13px; font-family: var(--mono); font-size: 12.5px; font-weight: 700; line-height: 1.6; color: var(--text); word-break: break-word; }
   .code .mini { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); padding: 7px 11px; font-size: 12.5px; }
 
+  .media { margin: 0 0 18px; }
+  .media .lbl, .sec-lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--dim); margin: 0 0 10px; text-transform: uppercase; }
+  .media video, .media img { width: 100%; display: block; border-radius: 16px; border: 1px solid var(--line); background: #000; }
+  .inside { border: 1px solid var(--line); border-radius: 15px; padding: 16px 17px 6px; margin: 4px 0 14px; background: var(--card-2); }
+  .inside .sec-lbl { margin-bottom: 6px; }
+  .it { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line-2); }
+  .it:first-of-type { border-top: 0; }
+  .it .nm2 { font-family: var(--mono); font-weight: 700; font-size: 13px; color: var(--text); }
+  .it .ds { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 3px; }
+  .it .tx { flex: 1; min-width: 0; }
+  .it a { flex: none; width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); background: var(--field); display: grid; place-items: center; color: var(--text); }
+  .it a:hover { border-color: var(--dim); }
+  .it a svg { width: 15px; height: 15px; }
+  .howto { margin: 18px 0 14px; }
+  .howto ol { list-style: none; margin: 0; padding: 0; counter-reset: h; }
+  .howto li { counter-increment: h; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 14.5px; color: var(--text); margin-bottom: 11px; }
+  .howto li::before { content: counter(h); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--field); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .prompt { border: 1px solid var(--line); border-radius: 15px; overflow: hidden; margin-bottom: 14px; background: var(--code-bg); }
+  .prompt .ph { display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
+  .prompt .fn { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .prompt .cpb { background: var(--cta-bg); color: var(--cta-text); border: 0; border-radius: 11px; padding: 10px 15px; font: 700 13.5px var(--sans); cursor: pointer; }
+  .prompt pre { margin: 0; padding: 15px 16px 17px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; color: var(--text); white-space: pre-wrap; word-break: break-word; }
   .foot { text-align: center; color: var(--foot); font-size: 12.5px; margin-top: 22px; }
   .hide { display: none !important; }
   .fade { animation: f .25s ease; }
@@ -214,17 +237,17 @@
   <!-- STEP 1 + 2 -->
   <div class="card fade" id="gate">
     <h1>Which skill do you want?</h1>
-    <p class="sub">Paste the link to my X post below to unlock its exact skill file, prompts, and setup.</p>
+    <p class="sub">Paste the link to my X post, or type the keyword from it, to unlock its exact skill file, prompts, and setup.</p>
 
     <div class="tabs" id="tabs">
-      <div class="tab on" id="t1"><i></i>1. Post link</div>
+      <div class="tab on" id="t1"><i></i>1. Link or keyword</div>
       <div class="tab" id="t2"><i></i>2. Follow</div>
     </div>
 
     <div id="s1">
-      <p class="hint">On my X post, tap <b>Share → Copy link</b> and paste it here. We'll pull the exact file for that post.</p>
+      <p class="hint">On my X post, tap <b>Share → Copy link</b> and paste it here, or just type the <b>keyword</b> from the post.</p>
       <div class="field" id="field">
-        <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" />
+        <input id="url" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
         <button class="mini" id="paste" type="button">Paste</button>
       </div>
       <div class="err" id="err"></div>
@@ -240,13 +263,17 @@
 
   <!-- UNLOCKED -->
   <div class="card fade hide" id="drop">
+    <div class="media hide" id="media"></div>
     <h1 id="dt"></h1>
     <p class="sub" id="dd"></p>
     <div class="row">
       <span class="unl"><i></i>UNLOCKED</span>
-      <button class="link" id="again" type="button">Use another post link</button>
+      <button class="link" id="again" type="button">Use another link</button>
     </div>
     <div id="dls"></div>
+    <div class="inside hide" id="inside"></div>
+    <div class="howto hide" id="howto"></div>
+    <div class="prompt hide" id="prompt"></div>
     <details class="acc" id="acc" open>
       <summary><span id="st"></span><span class="car"></span></summary>
       <ol id="steps"></ol>
@@ -259,6 +286,11 @@
 <script>
 (function () {
   const S = window.SITE;
+  const DB = window.DB || { drops: [] };
+  const DROPS = {};
+  DB.drops.forEach((d) => { DROPS[d.id] = d; });
+  const norm = (w) => String(w || "").trim().replace(/^[#@"'“”‘’\s]+|["'“”‘’.!?,\s]+$/g, "").toUpperCase();
+  const idOf = (link) => { const m = String(link).match(/\/(?:status|statuses|article)\/(\d{5,25})/); return m ? m[1] : null; };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const KEY = "drops:" + S.handle.toLowerCase();
@@ -284,7 +316,7 @@
   } else av.textContent = initial;
   $("nm").innerHTML = esc(S.name) + (S.verified ? CHECK : "");
   $("hd").textContent = "@" + S.handle;
-  $("url").placeholder = "x.com/" + S.handle + "/status/...";
+  $("url").placeholder = "x.com/" + S.handle + "/status/…  or KEYWORD";
   $("foot").textContent = "Works for any @" + S.handle + " X post or Article drop.";
 
   // gate steps
@@ -295,9 +327,15 @@
   $("t2").lastChild.textContent = actions.length === 1 && actions[0].id === "tg" ? "2. Join" : "2. Follow";
 
   // ── post link parsing ──
+  function looksLikeLink(s) { return /[\/.]/.test(s) && !/^[#]?[A-Za-z0-9_-]+$/.test(s); }
   function parse(raw) {
     let s = String(raw || "").trim();
-    if (!s) return { error: "Paste the link to one of my X posts first." };
+    if (!s) return { error: "Paste the link to my X post, or type the keyword from it." };
+    if (!looksLikeLink(s)) {
+      const w = norm(s);
+      const hit = DB.drops.find((d) => (d.keywords || []).some((k) => norm(k) === w));
+      return hit ? { drop: hit.id } : { error: "No drop with the keyword \u201c" + s + "\u201d. Check the post for the exact word, or paste the link." };
+    }
     if (!/^https?:\/\//i.test(s)) s = "https://" + s.replace(/^\/+/, "");
     let u;
     try { u = new URL(s); } catch (e) { return { error: "That doesn't look like a link. Copy it from Share → Copy link." }; }
@@ -314,8 +352,9 @@
     return { id };
   }
   function dropFor(id) {
-    const d = (S.posts && S.posts[id]) || S.defaultDrop;
-    return d && S.drops[d] ? d : null;
+    const hit = DB.drops.find((d) => (d.links || []).some((l) => idOf(l) === id || String(l) === id));
+    const d = hit ? hit.id : DB.fallback;
+    return d && DROPS[d] ? d : null;
   }
 
   // ── views ──
@@ -329,7 +368,7 @@
     $("s2").classList.remove("hide");
     $("t1").classList.remove("on"); $("t1").classList.add("done");
     $("t2").classList.add("on");
-    $("s2hint").innerHTML = "Post found. One last thing, then the files are yours:";
+    $("s2hint").innerHTML = "Found it: <b>" + esc(DROPS[pending].title) + "</b>. One last thing, then the files are yours:";
     const done = store.get().acts || {};
     $("acts").innerHTML = actions.map((a) =>
       '<a class="act' + (done[a.id] ? " ok" : "") + '" data-id="' + a.id + '" href="' + esc(a.href) + '" target="_blank" rel="noopener">' +
@@ -344,7 +383,7 @@
   }
 
   function unlock(dropId, auto) {
-    const d = S.drops[dropId];
+    const d = DROPS[dropId];
     const v = store.get(); v.unlocked = v.unlocked || {}; v.unlocked[dropId] = 1; v.last = dropId; store.set(v);
     $("gate").classList.add("hide");
     $("drop").classList.remove("hide");
@@ -354,6 +393,40 @@
     $("dls").innerHTML = d.downloads.map((f, i) =>
       '<a class="dl' + (f.primary ? " pri" : "") + '" href="' + esc(f.file) + '" download data-i="' + i + '">' +
       '<span><div class="t1">' + esc(f.label) + '</div><div class="t2">' + esc(f.sub || "") + "</div></span>" + ARROW + "</a>").join("");
+    // media
+    const md = $("media");
+    if (d.media && (d.media.video || d.media.image)) {
+      md.innerHTML = '<div class="lbl">' + esc(d.media.label || "What it makes") + "</div>" + (d.media.video
+        ? '<video src="' + esc(d.media.video) + '"' + (d.media.poster ? ' poster="' + esc(d.media.poster) + '"' : "") + ' autoplay muted loop playsinline controls></video>'
+        : '<img src="' + esc(d.media.image) + '" alt="">');
+      md.classList.remove("hide");
+    } else { md.innerHTML = ""; md.classList.add("hide"); }
+    // what's inside
+    const ins = $("inside");
+    if (d.inside && d.inside.length) {
+      ins.innerHTML = '<div class="sec-lbl">' + esc(d.insideTitle || "What's inside") + "</div>" + d.inside.map((f) =>
+        '<div class="it"><div class="tx"><div class="nm2">' + esc(f.name) + '</div><div class="ds">' + esc(f.desc || "") + "</div></div>" +
+        (f.file ? '<a href="' + esc(f.file) + '" download title="Download ' + esc(f.name) + '">' + ARROW + "</a>" : "") + "</div>").join("");
+      ins.classList.remove("hide");
+    } else ins.classList.add("hide");
+    // how to use it
+    const ht = $("howto");
+    if (d.howto && d.howto.length) {
+      ht.innerHTML = '<div class="sec-lbl">' + esc(d.howtoTitle || "How to use it") + "</div><ol>" + d.howto.map((h) => "<li>" + esc(h) + "</li>").join("") + "</ol>";
+      ht.classList.remove("hide");
+    } else ht.classList.add("hide");
+    // install prompt
+    const pr = $("prompt");
+    if (d.prompt && d.prompt.text) {
+      pr.innerHTML = '<div class="ph"><span class="fn">' + esc(d.prompt.file || "prompt.txt") + '</span><button class="cpb" type="button">' + esc(d.prompt.button || "Copy prompt") + "</button></div><pre>" + esc(d.prompt.text) + "</pre>";
+      const b = pr.querySelector(".cpb"), label = b.textContent;
+      b.addEventListener("click", () => {
+        const ok = () => { b.textContent = "Copied ✓"; setTimeout(() => (b.textContent = label), 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(d.prompt.text).then(ok, () => fallbackCopy(d.prompt.text, ok)); else fallbackCopy(d.prompt.text, ok);
+      });
+      pr.classList.remove("hide");
+    } else pr.classList.add("hide");
+    $("acc").classList.toggle("hide", !(d.setup && d.setup.length));
     $("st").textContent = d.setupTitle || "1 time setup";
     $("steps").innerHTML = (d.setup || []).map((s) =>
       "<li>" + s.html + (s.code ? '<div class="code"><span>' + esc(s.code) + '</span><button class="mini cp" type="button">Copy</button></div>' : "") + "</li>").join("");
@@ -395,7 +468,7 @@
   $("go1").addEventListener("click", () => {
     const r = parse($("url").value);
     if (r.error) return showErr(r.error);
-    const d = dropFor(r.id);
+    const d = r.drop || dropFor(r.id);
     if (!d) return showErr("There's no file on that post yet. Paste the link to the post the drop came from.");
     pending = d;
     const v = store.get();
@@ -407,10 +480,10 @@
 
   // deep link: ?p=POST_ID or ?url=...  ·  returning visitor goes straight to their last drop
   const q = new URLSearchParams(location.search);
-  const pre = q.get("url") || (q.get("p") ? "x.com/" + S.handle + "/status/" + q.get("p") : "");
+  const pre = q.get("url") || q.get("k") || (q.get("p") ? "x.com/" + S.handle + "/status/" + q.get("p") : "");
   const last = store.get().last;
   if (pre) { $("url").value = pre; }
-  else if (last && S.drops[last]) unlock(last, true);
+  else if (last && DROPS[last]) unlock(last, true);
 })();
 </script>
 </body>

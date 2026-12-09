@@ -1,0 +1,125 @@
+// ─────────────────────────────────────────────────────────────
+//  THE DATABASE. One entry per drop.
+//
+//  links:    the X post(s) for this drop. Paste the full link; only the
+//            number at the end matters, so ?s=20 bits etc. are fine.
+//  keywords: words people can type instead of the link (not case
+//            sensitive). Put the keyword in the post: "type REEL".
+//
+//  Pasting any link in `links` OR typing any word in `keywords`
+//  unlocks that drop.
+// ─────────────────────────────────────────────────────────────
+window.DB = {
+  // A @fuckscales post that isn't in any drop's links unlocks this one.
+  // Set to "" to say "no drop on that post" instead.
+  fallback: "blender-mcp",
+
+  drops: [
+    // ── Self-install reel ──────────────────────────────────
+    {
+      id: "self-install-reel",
+      links: [
+        // "https://x.com/fuckscales/status/POST_ID",
+      ],
+      keywords: ["REEL", "INSTALL"],
+
+      chip: "CLAUDE + HIGGSFIELD",
+      title: "The self-install reel kit",
+      description:
+        "The \"watch it install itself\" reel. The old fixture pops out, the new one floats in, screws spin home and nobody touches a thing. Give Claude your job photos in order, or one photo and the steps, and it builds the whole reel: step photos that keep the same room, start-to-end clips, frame checks, the hook box and free music, 1080x1920. It quotes every model before spending a credit and hands you a receipt. About 35 credits a reel.",
+      // media: { video: "drops/self-install-reel/demo.mp4", poster: "drops/self-install-reel/demo.jpg", label: "WHAT IT MAKES" },
+      downloads: [
+        {
+          label: "Download all (.zip)",
+          sub: "Skill + reel.py + example plan + fonts",
+          file: "drops/self-install-reel/self-install-reel-kit.zip",
+          primary: true,
+          auto: true,
+        },
+      ],
+      insideTitle: "What's inside",
+      inside: [
+        { name: "SKILL.md", desc: "The whole workflow: photos, step edits, clip prompts, previews, frame checks, stitch, receipt. Plus today's model prices", file: "drops/self-install-reel/SKILL.md" },
+        { name: "reel.py", desc: "The free half, runs on your computer: prep photos, exact close-ups, frame-by-frame checks, hook box, music, stitch, side by side, receipt", file: "drops/self-install-reel/reel.py" },
+        { name: "plan.example.json", desc: "A full kitchen faucet job with every photo edit and every clip prompt written out", file: "drops/self-install-reel/plan.example.json" },
+        { name: "README.md", desc: "Install and quick start", file: "drops/self-install-reel/README.md" },
+      ],
+      howtoTitle: "How to use it",
+      howto: [
+        "Download all (.zip)",
+        "Copy the install prompt and paste it into Claude Code",
+        "Send Claude your job photos (or one photo and the steps)",
+      ],
+      prompt: {
+        file: "install-prompt.txt",
+        button: "Copy install prompt",
+        text:
+"Set up the self-install-reel skill from the zip I just downloaded (self-install-reel-kit.zip in my Downloads folder).\n\n" +
+"1. Unzip it and put the self-install-reel folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
+"2. Make sure ~/.claude/skills/self-install-reel/ has SKILL.md and reel.py in it.\n" +
+"3. Look for ffmpeg, Python 3, Pillow and numpy. List anything missing and ask me before you install it.\n" +
+"4. See what I have for making images and video from a start frame and an end frame. The Higgsfield MCP connected to Claude is the default. Tell me what you found.\n" +
+"5. Confirm it's ready.\n\n" +
+"After that, ask me for my job photos (a folder, in order) or one photo plus the steps, show me the credit estimate, and make the reel with the self-install-reel skill.",
+      },
+    },
+
+    // ── Blender MCP kit ────────────────────────────────────
+    {
+      id: "blender-mcp",
+      links: [
+        // "https://x.com/fuckscales/status/POST_ID",
+      ],
+      keywords: ["BLENDER", "3D"],
+
+      chip: "CLAUDE + BLENDER MCP",
+      title: "fuckscales × Blender MCP (All-in-One Kit)",
+      description:
+        "One skill file with everything inside: /fuckscales-blender (40 4K shot recipes), story-short formats for block-world, voxel and 2.5D cartoon stories and the full Blender playbook. Plus The Blender Shot Book (51 more prompts) and my own Blender MCP so Claude can build, check and render straight inside Blender.",
+      downloads: [
+        {
+          label: "Download fuckscales-blender.md",
+          sub: "The skill. Save it as SKILL.md",
+          file: "drops/fuckscales-blender.md",
+          primary: true,
+          auto: true,
+        },
+        {
+          label: "Download the 40-shot recipe library",
+          sub: "PDF",
+          file: "drops/shot-library.pdf",
+        },
+        {
+          label: "Download The Blender Shot Book",
+          sub: "PDF · 51 prompts for short 3D animations",
+          file: "drops/blender-shot-book.pdf",
+        },
+        {
+          label: "Download Scales Blender MCP",
+          sub: "Blender add-on + MCP server · .zip",
+          file: "drops/scales-blender-mcp.zip",
+        },
+      ],
+      setupTitle: "1 time setup",
+      setup: [
+        {
+          html: "<b>Install Blender</b> (free, 4.2 or newer). In Blender: <b>Edit → Preferences → Add-ons → Install from Disk</b> and pick <b>scales_blender_mcp.py</b> from the zip. Press <b>N</b> in the 3D view → <b>Scales MCP</b> tab → <b>Start</b>. Keep Blender open.",
+        },
+        {
+          html: "<b>Connect the MCP to Claude.</b> Needs <b>uv</b> (astral.sh/uv). Claude Code, run this once:",
+          code: "claude mcp add blender -- uvx --from git+https://github.com/Ahmednadeem666/fuckscalesstyle#subdirectory=mcp scales-blender-mcp",
+        },
+        {
+          html: "<b>Save the skill as SKILL.md</b> in <b>~/.claude/skills/fuckscales-blender/</b>, or attach it to a chat. Everything is inside.",
+        },
+        {
+          html: "<b>Connect an image generator</b> for reference stills (optional), or drop in your own screenshots.",
+        },
+        {
+          html: "<b>Run any shot in 1 prompt.</b> Hit Allow, then call:",
+          code: "/fuckscales-blender make a 6s 4K x-ray cutaway of a vintage camera, or a 45s block-world story short",
+        },
+      ],
+    },
+  ],
+};
