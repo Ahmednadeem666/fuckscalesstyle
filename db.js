@@ -15,6 +15,59 @@ window.DB = {
   fallback: "blender-mcp",
 
   drops: [
+    // ── Map explainer ──────────────────────────────────────
+    {
+      id: "map-explainer",
+      links: [
+        // "https://x.com/fuckscales/status/POST_ID",
+      ],
+      keywords: ["MAP", "MAPS"],
+
+      chip: "CLAUDE CODE SKILL",
+      title: "The map explainer kit",
+      description:
+        "Those viral map videos, made by Claude. A satellite map fills the screen, the camera whips between places, and glowing zones, routes, countries, emoji, big numbers and captions land on the words. Every frame is drawn by code: no video model, no editor, no stock footage, zero credits. Claude researches the facts, puts every source on screen, shows you the shot list, checks its own frames and renders a 1080x1920 MP4.",
+      media: { video: "drops/map-explainer/demo.mp4", poster: "drops/map-explainer/demo.jpg", label: "What it makes" },
+      downloads: [
+        {
+          label: "Download map-explainer.zip",
+          sub: "The skill + map engine + example film",
+          file: "drops/map-explainer/map-explainer.zip",
+          primary: true,
+          auto: true,
+        },
+        {
+          label: "Download the tutorial",
+          sub: "PDF · 4 pages · install, first video, fixes",
+          file: "drops/map-explainer/map-explainer-tutorial.pdf",
+        },
+      ],
+      insideTitle: "What's inside",
+      inside: [
+        { name: "SKILL.md", desc: "The workflow: research with sources, script, shot list, build, check its own frames, render. Plus every layer and camera setting", file: "drops/map-explainer/SKILL.md" },
+        { name: "film.js", desc: "The example film, \"This canal runs on rain\": 32 s, every layer type in use. The only file Claude writes for a new video", file: "drops/map-explainer/film.js" },
+        { name: "engine.js", desc: "Draws any frame from time alone: satellite map, crisp close-ups, glows, routes, flows, counters, captions", file: "drops/map-explainer/engine.js" },
+        { name: "render.cjs", desc: "Contact sheets for checking, single stills, and the final 1080x1920 MP4 (with voiceover if you add one)", file: "drops/map-explainer/render.cjs" },
+      ],
+      howtoTitle: "How to use it",
+      howto: [
+        "Download the zip",
+        "Paste the install prompt into Claude Code",
+        "Ask for a map explainer about any topic",
+      ],
+      prompt: {
+        file: "install-prompt.txt",
+        button: "Copy install prompt",
+        text:
+"Set up the map-explainer skill from the zip I just downloaded (map-explainer.zip in my Downloads folder).\n\n" +
+"1. Unzip it and put the map-explainer folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
+"2. Check that ~/.claude/skills/map-explainer/SKILL.md exists.\n" +
+"3. Check for Node 18+, ffmpeg and Playwright with Chromium. List anything missing and ask me before installing it.\n" +
+"4. Render the example as a test: in assets/template run node render.cjs --stills 3,10,20,30 and show me the contact sheet.\n\n" +
+"Then ask me for a topic and a length, research it with real sources, show me the shot list, and make the video with the map-explainer skill.",
+      },
+    },
+
     // ── Self-install reel ──────────────────────────────────
     {
       id: "self-install-reel",
