@@ -19,7 +19,7 @@ window.DB = {
     {
       id: "map-explainer",
       links: [
-        // "https://x.com/fuckscales/status/POST_ID",
+        "https://x.com/fuckscales/status/2131421878413603262",
       ],
       keywords: ["MAP", "MAPS"],
 
