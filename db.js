@@ -18,7 +18,9 @@ window.DB = {
     // ── Doc explainer ──────────────────────────────────────
     {
       id: "doc-explainer",
-      links: [],
+      links: [
+        "https://x.com/fuckscales/status/2131701884465668188",
+      ],
       keywords: ["DOC", "DOCS", "DOCUMENTARY"],
 
       chip: "CLAUDE CODE SKILL",
