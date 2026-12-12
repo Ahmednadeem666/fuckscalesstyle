@@ -1,0 +1,33 @@
+{
+  "frame": [1920, 1080],
+  "fps": 30,
+  "letterbox": 2.2,
+  "grade": "doc",
+  "grain": 0.6,
+  "vignette": 0.35,
+  "music": "drone:tense",
+  "vo": null,
+  "subtitles": true,
+  "cover_at": 22,
+  "shots": [
+    { "src": "gfx/01_title.mp4", "dur": 5, "fade_in": 0.8,
+      "say": "26 September 1983. Shortly after midnight, a siren goes off in a bunker south of Moscow." },
+    { "src": "gfx/02_map_moscow.mp4", "dur": 8,
+      "say": "Serpukhov-15: the command center for Oko, the Soviet satellites watching America's missile fields." },
+    { "src": "gfx/03_screen_launch.mp4", "dur": 8, "stamp": "Serpukhov-15 · 26 Sept 1983",
+      "say": "The screen lights up with one word. Launch. One American missile, heading their way." },
+    { "src": "gfx/04_map_polar.mp4", "dur": 9,
+      "say": "Then another. And another. Five in all, according to the system." },
+    { "src": "gfx/05_note_orders.mp4", "dur": 8,
+      "say": "The duty officer's job is to pass the warning up the chain, to the people who decide on a retaliatory strike." },
+    { "src": "gfx/06_screen_radar.mp4", "dur": 8,
+      "say": "But the duty officer that night, Stanislav Petrov, waits. Ground radar sees nothing." },
+    { "src": "gfx/07_title_false.mp4", "dur": 4.5,
+      "say": "He reports a false alarm." },
+    { "src": "gfx/08_note_cause.mp4", "dur": 8.5,
+      "say": "He was right. Sunlight on high clouds had fooled the satellites." },
+    { "src": "gfx/09_timeline.mp4", "dur": 8,
+      "say": "And the world only found out fifteen years later." },
+    { "src": "gfx/10_end.mp4", "dur": 5.5, "fade_out": 1.5 }
+  ]
+}

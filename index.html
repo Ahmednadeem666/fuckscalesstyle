@@ -327,7 +327,7 @@
   $("t2").lastChild.textContent = actions.length === 1 && actions[0].id === "tg" ? "2. Join" : "2. Follow";
 
   // ── post link parsing ──
-  function looksLikeLink(s) { return /[\/.]/.test(s) && !/^[#]?[A-Za-z0-9_-]+$/.test(s); }
+  function looksLikeLink(s) { return /[\/.]/.test(s) && !/^[#@"'“‘]*[A-Za-z0-9_-]+["'”’.!?,]*$/.test(s); }
   function parse(raw) {
     let s = String(raw || "").trim();
     if (!s) return { error: "Paste the link to my X post, or type the keyword from it." };

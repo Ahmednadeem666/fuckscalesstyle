@@ -15,6 +15,59 @@ window.DB = {
   fallback: "blender-mcp",
 
   drops: [
+    // ── Doc explainer ──────────────────────────────────────
+    {
+      id: "doc-explainer",
+      links: [],
+      keywords: ["DOC", "DOCS", "DOCUMENTARY"],
+
+      chip: "CLAUDE CODE SKILL",
+      title: "The doc explainer kit",
+      description:
+        "Those long-form \"armchair documentary\" videos, made by Claude. Calm narration over 3D mannequin reconstructions, paper maps pinned to a wall with red lines, case-file notes with a red highlighter, old console screens and a source note on every claim. Claude researches the story with real sources, writes a chaptered script, plans every shot, quotes the credits before spending any, makes the reconstructions (Higgsfield or Blender), draws the maps and documents in code, adds the voice and music, and cuts a letterboxed 1080p film.",
+      media: { video: "drops/doc-explainer/demo.mp4", poster: "drops/doc-explainer/demo.jpg", label: "What it makes" },
+      downloads: [
+        {
+          label: "Download doc-explainer.zip",
+          sub: "The skill + map/document engine + editor + example film",
+          file: "drops/doc-explainer/doc-explainer.zip",
+          primary: true,
+          auto: true,
+        },
+        {
+          label: "Download the tutorial",
+          sub: "PDF · 4 pages · install, first film, costs, fixes",
+          file: "drops/doc-explainer/doc-explainer-tutorial.pdf",
+        },
+      ],
+      insideTitle: "What's inside",
+      inside: [
+        { name: "SKILL.md", desc: "The full workflow: research, script, shot plan, cost check, reconstructions, code shots, narration, edit, delivery", file: "drops/doc-explainer/SKILL.md" },
+        { name: "look.md", desc: "The style bible: the mannequin reconstruction prompt, shot templates, character sheets, thumbnails, Blender materials", file: "drops/doc-explainer/look.md" },
+        { name: "gfx.js", desc: "Draws the code shots: pinned paper maps with routes and date tags, case-file notes, CRT screens, timelines, chapter cards, stats", file: "drops/doc-explainer/gfx.js" },
+        { name: "edit.py", desc: "The editor: camera moves on stills, grade, grain, letterbox, source notes, narration sync, music ducking, loudness", file: "drops/doc-explainer/edit.py" },
+        { name: "timeline.json", desc: "The example film's edit, \"The night nothing happened\" (1983): 10 shots, narration lines, stamp, music", file: "drops/doc-explainer/timeline.json" },
+      ],
+      howtoTitle: "How to use it",
+      howto: [
+        "Download the zip",
+        "Paste the install prompt into Claude Code",
+        "Type /doc-explainer and name a true story",
+      ],
+      prompt: {
+        file: "install-prompt.txt",
+        button: "Copy install prompt",
+        text:
+"Set up the doc-explainer skill from the zip I just downloaded (doc-explainer.zip in my Downloads folder).\n\n" +
+"1. Unzip it and put the doc-explainer folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
+"2. Check that ~/.claude/skills/doc-explainer/SKILL.md exists.\n" +
+"3. Check for Node 18+, ffmpeg, Python 3 with numpy, pillow and opencv-python, and Playwright with Chromium in the gfx folder. List anything missing and ask me before installing it.\n" +
+"4. Test it: render the example shots with node render.cjs ../example/shots/*.js --out ../example/gfx, then python3 edit.py build example/timeline.json --preview, and show me a contact sheet.\n" +
+"5. Tell me if the Higgsfield MCP or the Scales Blender MCP is connected (for reconstructions and voice).\n\n" +
+"Then ask me for a true story and a length, research it with real sources, show me the outline and script, quote the credits, and make the film with the doc-explainer skill.",
+      },
+    },
+
     // ── Map explainer ──────────────────────────────────────
     {
       id: "map-explainer",
