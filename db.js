@@ -15,6 +15,51 @@ window.DB = {
   fallback: "blender-mcp",
 
   drops: [
+    // ── POV story (3D Blender story shorts) ─────────────────
+    {
+      id: "pov-story",
+      links: [
+        "https://x.com/fuckscales/status/2131810880660840745",
+      ],
+      keywords: [],
+
+      chip: "CLAUDE CODE SKILL",
+      title: "The 3D POV story kit",
+      description:
+        "Those viral 3D story shorts everyone says are made with GPT Astra and Blender. \"I was riding down the highway when...\", chase cams, a glossy 3D world, readable labels and big pop captions. Claude writes the story, plans a new shot every 2 seconds, builds the sets, bikes, cars and props in Blender through the Scales Blender MCP, renders it, and cuts the short with captions, engine, sirens and music. Blender does the heavy lifting, so it's free.",
+      media: { video: "drops/pov-story/demo.mp4", poster: "drops/pov-story/demo.jpg", label: "What it makes" },
+      downloads: [
+        { label: "Download pov-story.zip", sub: "The skill + Blender library + editor + example scene", file: "drops/pov-story/pov-story.zip", primary: true, auto: true },
+        { label: "Download the tutorial", sub: "PDF · 4 pages · install, first short, shots, fixes", file: "drops/pov-story/pov-story-tutorial.pdf" },
+      ],
+      insideTitle: "What's inside",
+      inside: [
+        { name: "SKILL.md", desc: "The full workflow: story, shot list, sets, cameras, stills check, render, voice, edit", file: "drops/pov-story/SKILL.md" },
+        { name: "povkit.py", desc: "The Blender library: highway, city and hospital sets, bike, rider, police, ambulance, traffic, readable labels, phone maps, speedos, chase and swoop cams", file: "drops/pov-story/povkit.py" },
+        { name: "cut.py", desc: "The editor: 9:16 cut, word-timed pop captions, synth engine, siren, whooshes and music, ducking, loudness", file: "drops/pov-story/cut.py" },
+        { name: "shots.md", desc: "Shot grammar from a viral reference: camera recipes, timing, the checks before every render", file: "drops/pov-story/shots.md" },
+        { name: "story.md", desc: "Beat sheet, hooks that stop the scroll, 12 story seeds", file: "drops/pov-story/story.md" },
+      ],
+      howtoTitle: "How to use it",
+      howto: [
+        "Download the zip and install Blender + the Scales Blender MCP",
+        "Paste the install prompt into Claude Code",
+        "Type /pov-story and give it a story idea",
+      ],
+      prompt: {
+        file: "install-prompt.txt",
+        button: "Copy install prompt",
+        text:
+"Set up the pov-story skill from the zip I just downloaded (pov-story.zip in my Downloads folder).\n\n" +
+"1. Unzip it and put the pov-story folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
+"2. Check that ~/.claude/skills/pov-story/SKILL.md exists.\n" +
+"3. Check for Blender 4.2+, ffmpeg, and Python 3 with numpy and scipy. List anything missing and ask me before installing it.\n" +
+"4. Check the Scales Blender MCP is connected (blender_status). If not, tell me how to start it.\n" +
+"5. Test it: build example/build_highway.py in Blender and show me a still from each of its 5 shots.\n\n" +
+"Then ask me for a story idea and make a 70 second POV story short with the pov-story skill, showing me the script first.",
+      },
+    },
+
     // ── Doc explainer ──────────────────────────────────────
     {
       id: "doc-explainer",
