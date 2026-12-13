@@ -19,7 +19,7 @@ window.DB = {
     {
       id: "motion-design-studio",
       links: [
-        // LOCKED until the X post link goes here
+        "https://x.com/fuckscales/status/2132183300810899641",
       ],
       keywords: [],
 
