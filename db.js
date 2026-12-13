@@ -15,6 +15,51 @@ window.DB = {
   fallback: "blender-mcp",
 
   drops: [
+    // ── Trick explainer (paper cutouts in Blender) ─────────
+    {
+      id: "trick-explainer",
+      links: [
+        "https://x.com/fuckscales/status/2132070994902749263",
+      ],
+      keywords: [],
+
+      chip: "CLAUDE CODE SKILL",
+      title: "The trick explainer kit",
+      description:
+        "Those viral \"How a fake 50% off tag is built\" shorts. Flat cartoon people act out a sneaky business trick inside a 3D store while the price tag gets circled, struck through and rewritten in marker. Claude checks the trick is real, writes the script, draws your cast, builds the store, office and stockroom in Blender, animates the write-ons, and cuts the short with captions, whooshes and music. All free, no AI credits needed.",
+      media: { video: "drops/trick-explainer/demo.mp4", poster: "drops/trick-explainer/demo.jpg", label: "What it makes" },
+      downloads: [
+        { label: "Download trick-explainer.zip", sub: "The skill + cast generator + Blender sets + editor + example", file: "drops/trick-explainer/trick-explainer.zip", primary: true, auto: true },
+        { label: "Download the tutorial", sub: "PDF · 4 pages · install, first short, the 6 beats, fixes", file: "drops/trick-explainer/trick-explainer-tutorial.pdf" },
+      ],
+      insideTitle: "What's inside",
+      inside: [
+        { name: "SKILL.md", desc: "The workflow: trick, script, cast, shot list, build, checks, render, voice, edit", file: "drops/trick-explainer/SKILL.md" },
+        { name: "cast.py", desc: "Draws the cartoon cast: hair, outfits, glasses, 14 expressions, 11 poses, walk frames", file: "drops/trick-explainer/cast.py" },
+        { name: "paperkit.py", desc: "Blender: cutout actors, store, office, stockroom and storefront sets, price signs, marker write-ons, strike lines, calendars", file: "drops/trick-explainer/paperkit.py" },
+        { name: "story.md", desc: "The 6-beat formula and 20 tricks that make great shorts", file: "drops/trick-explainer/story.md" },
+        { name: "cut.py", desc: "The editor: vertical cut, word-timed captions, SFX and music, loudness", file: "drops/trick-explainer/cut.py" },
+      ],
+      howtoTitle: "How to use it",
+      howto: [
+        "Download the zip and install Blender + the Scales Blender MCP",
+        "Paste the install prompt into Claude Code",
+        "Type /trick-explainer and name the trick",
+      ],
+      prompt: {
+        file: "install-prompt.txt",
+        button: "Copy install prompt",
+        text:
+"Set up the trick-explainer skill from the zip I just downloaded (trick-explainer.zip in my Downloads folder).\n\n" +
+"1. Unzip it and put the trick-explainer folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
+"2. Check that ~/.claude/skills/trick-explainer/SKILL.md exists.\n" +
+"3. Check for Blender 4.2+, ffmpeg, and Python 3 with pillow, numpy and scipy. List anything missing and ask me before installing it.\n" +
+"4. Check the Scales Blender MCP is connected (blender_status). If not, tell me how to start it.\n" +
+"5. Test it: run cast.py preview on example/cast.json and show me the line-up, then build example/build_scarcity.py in Blender and show me a still of each shot.\n\n" +
+"Then ask me which trick to explain and make a 55 second short with the trick-explainer skill, showing me the script and cast first.",
+      },
+    },
+
     // ── POV story (3D Blender story shorts) ─────────────────
     {
       id: "pov-story",
