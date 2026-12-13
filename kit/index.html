@@ -326,7 +326,8 @@
   if (S.gate && S.gate.followX) actions.push({ id: "x", icon: XI, t1: "Follow @" + S.handle + " on X", t2: "So you catch the next drop", href: "https://x.com/intent/follow?screen_name=" + encodeURIComponent(S.handle) });
   if (S.gate && S.gate.telegram) actions.push({ id: "tg", icon: TG, t1: "Join the Telegram", t2: "Updates, fixes and new files land here first", href: S.gate.telegram });
   if (!actions.length) $("t2").classList.add("hide");
-  $("t2").lastChild.textContent = actions.length === 1 && actions[0].id === "tg" ? "2. Join" : "2. Follow";
+  if (S.gate && S.gate.repost) $("t2").classList.remove("hide");
+  $("t2").lastChild.textContent = S.gate && S.gate.repost ? "2. Repost" : (actions.length === 1 && actions[0].id === "tg" ? "2. Join" : "2. Follow");
 
   // ── post link parsing ──
   function looksLikeLink(s) { return /[\/.]/.test(s) && !/^[#@"'“‘]*[A-Za-z0-9_-]+["'”’.!?,]*$/.test(s); }
