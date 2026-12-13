@@ -26,15 +26,16 @@ window.DB = {
       chip: "CLAUDE CODE SKILL",
       title: "The motion design studio kit",
       description:
-        "Those clean product launch ads: a chrome 3D object on a card, the card flies into checkout, a click, a circle wipe, a receipt prints, a PAID stamp with confetti, then your logo. Every frame is drawn by code, so it renders in about 20 seconds on any laptop at 60 fps, wide and vertical. Swap one settings file for your brand, or tell Claude a new story and it rebuilds the animation, the timing and the sound.",
+        "Those clean product launch ads: a chrome 3D object on a card, the card flies into checkout, a click, a circle wipe, a receipt prints, PAID stamp, a +$49.00 counter, coins and confetti, a spinning 3D coin with your logo, then your end card. Hand-drawn scribbles, sparkles and sound on every hit. Every frame is drawn by code, so it renders in about 25 seconds on any laptop at 60 fps, wide and vertical. Drop in your logo SVG and one settings file, or tell Claude a new story and it rebuilds the animation.",
       media: { video: "drops/motion-design-studio/demo.mp4", poster: "drops/motion-design-studio/demo.jpg", label: "What it makes" },
       downloads: [
-        { label: "Download motion-design-studio.zip", sub: "The skill + renderer + 3D object + export checker + examples", file: "drops/motion-design-studio/motion-design-studio.zip", primary: true, auto: true },
+        { label: "Download motion-design-studio.zip", sub: "The skill + renderer + 3D coin, counter, scribble + export checker + examples", file: "drops/motion-design-studio/motion-design-studio.zip", primary: true, auto: true },
       ],
       insideTitle: "What's inside",
       inside: [
         { name: "SKILL.md", desc: "How to direct it: the beat table, timing and easing, 3D chrome and coin recipes, vertical reflow, sound, checks", file: "drops/motion-design-studio/SKILL.md" },
-        { name: "fuckscales.json", desc: "Example settings: brand, headline, product, price, button, stamp, tagline, colour. Copy it, change the words, render", file: "drops/motion-design-studio/fuckscales.json" },
+        { name: "extras.py", desc: "The finishing layer: your logo from an SVG, the 3D coin, the counting pill, scribble underlines, sparkles, arcs", file: "drops/motion-design-studio/extras.py" },
+        { name: "fuckscales.json", desc: "Example settings: brand, logo, headline, product, price, button, stamp, colour, and every extra as an on/off switch", file: "drops/motion-design-studio/fuckscales.json" },
       ],
       howtoTitle: "How to use it",
       howto: [
@@ -50,7 +51,7 @@ window.DB = {
 "1. Unzip it and put the motion-design-studio folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
 "2. Check for Python 3 and ffmpeg, then run pip install -r requirements.txt inside the folder. Ask me before installing anything else.\n" +
 "3. Test it: render scripts/render.py --size 540 --fps 30 --out proof.mp4 and show me a few frames.\n\n" +
-"Then ask me for my brand name, colour, product and price, make a copy of examples/fuckscales.json with my details, and render a wide and a vertical 60 fps version. If I describe a different story, use the motion-design-studio skill to rebuild the animation for it.",
+"Then ask me for my brand name, logo (SVG), colour, product and price, make a copy of examples/fuckscales.json with my details, and render a wide and a vertical 60 fps version. If I describe a different story, use the motion-design-studio skill to rebuild the animation for it.",
       },
     },
 

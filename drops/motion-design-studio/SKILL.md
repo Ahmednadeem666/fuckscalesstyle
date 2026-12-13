@@ -1,6 +1,6 @@
 ---
 name: motion-design-studio
-description: Direct, animate, render and quality-check short product films, app launches, kinetic typography, 3D brand reveals and interface demos. Use for code-driven motion design, adapting a cut to another aspect ratio, or refining timing and sound on an existing spot.
+description: Direct, animate, render and quality-check short product films, app launches, kinetic typography, 3D brand reveals and interface demos, including the checkout-to-receipt launch ad with a spinning logo coin, counter and scribble. Use for code-driven motion design, adapting a cut to another aspect ratio, or refining timing and sound on an existing spot.
 ---
 
 # Motion Design Studio
@@ -104,3 +104,25 @@ python scripts/audit.py tall.mp4 --size 1080x1920 --fps 60 --seconds 10 --audio 
 ## Example request
 
 > Use $motion-design-studio to make a ten-second landscape launch for a photo editor. A stack of prints folds into the crop tool. A click locks the crop and a clean print slides out. Use an ivory background, cobalt accents and precise paper sounds. Build tension just before the print appears. Deliver a 60 fps MP4 and an editable project.
+
+## Launch-ad extras (fuckscales edition)
+
+`scripts/extras.py` adds the finishing pieces of a high-end launch spot. Each one is a switch in the settings file, so a still and the full export always match:
+
+| Key | Default | What it does |
+|---|---|---|
+| `mark` | `"burst"` | Your logo. An SVG file next to the config (`"logo.svg"`) or a raw SVG path string. It replaces the burst on the hero card, above the headline, on the receipt, on the coin face and on the end card. Export logos as outlined paths; `fill-rule` is nonzero. |
+| `scribble` | `true` | A hand-drawn accent underline that draws itself under headline line 2 and under the result word. |
+| `sparkles` | `true` | Small four-point stars that pop in, breathe and pop out around the hero and the receipt. |
+| `arcs` | `true` | Thin accent arcs drifting at the frame edges, faded out before the colour wipe. |
+| `counter` | `true` | A white pill with a green check counting `+$0.00` up to the price at the stamp, with decelerating ticks. It sits under the result (wide) or under the receipt (tall). |
+| `coin` | `true` | An embossed coin with the mark on its face, a chrome rim and a reeded edge. It rises out of the stamp spinning and lands face-on toward camera, with a bright ring. Seven small coins are thrown out with the confetti, launched beside the receipt so the amount stays readable. |
+| `lufs` | `-14` | Loudness target for the two-pass normaliser (true peak -1.5 dB). Sparse effects tracks land a little under it after the limiter, by design. |
+
+```sh
+python scripts/render.py --config examples/fuckscales.json --still 6.9 --size 540 --out coin.png
+python scripts/render.py --config examples/fuckscales.json --layout wide --out wide.mp4
+python scripts/render.py --config examples/fuckscales.json --layout tall --out tall.mp4
+```
+
+To match a reference ad more closely, ask for the next layer in plain words: "make the coin land bigger and hold for half a second", "two scribbles, one under each headline line", "counter in my currency", "replace the knot with a chrome version of my logo". The coin is in `extras.coin()` and its flight in `extras.coin_flight()`, timed off `STAMP` in `render.py`. Use your own brand: never ship another company's name, logo or product as your ad.

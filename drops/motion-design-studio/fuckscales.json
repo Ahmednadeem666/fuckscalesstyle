@@ -4,11 +4,12 @@
   "product": "Trick Kit",
   "category": "Claude skill",
   "button": "Get it free",
-  "price": "$0.00",
+  "price": "$49.00",
   "receipt": "Drop receipt",
   "result": "Unlocked.",
-  "stamp": "FREE",
+  "stamp": "PAID",
   "tagline": "Free drops on X.",
   "accent": "7C3AED",
+  "mark": "logo.svg",
   "seed": 23
 }
