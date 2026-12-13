@@ -9,8 +9,10 @@ window.SITE = {
   badge: "FREE DROPS",
   theme: "grape",                  // "ocean" (deep blue) | "grape" (purple) | "cream" (light)
 
-  // Step 2 of the unlock. Set either to false/"" to remove that step.
+  // Step 2 of the unlock. Set any to false/"" to remove that step.
+  // repost: they repost the exact post they pasted (or the drop's post if they typed a keyword).
   gate: {
+    repost: true,
     followX: true,
     telegram: "https://t.me/affcooker",
   },

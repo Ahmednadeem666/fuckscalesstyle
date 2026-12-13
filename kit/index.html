@@ -303,6 +303,7 @@
   const ARROW = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 2v11m0 0L3.5 8.5M8 13l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const CHECK = '<svg viewBox="0 0 22 22"><path fill="#1d9bf0" d="M20.4 11c0-1.3-.8-2.5-2-3 .4-1.3.1-2.7-.8-3.6-.9-.9-2.3-1.2-3.6-.8-.5-1.2-1.7-2-3-2s-2.5.8-3 2c-1.3-.4-2.7-.1-3.6.8-.9.9-1.2 2.3-.8 3.6-1.2.5-2 1.7-2 3s.8 2.5 2 3c-.4 1.3-.1 2.7.8 3.6.9.9 2.3 1.2 3.6.8.5 1.2 1.7 2 3 2s2.5-.8 3-2c1.3.4 2.7.1 3.6-.8.9-.9 1.2-2.3.8-3.6 1.2-.5 2-1.7 2-3z"/><path fill="#fff" d="M9.6 14.6 6.3 11.3l1.3-1.3 2 2 4.8-4.9 1.3 1.3z"/></svg>';
   const XI = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg>';
+  const RT = '<svg viewBox="0 0 24 24" fill="#00ba7c"><path d="M4.5 3.88l4.43 4.14-1.36 1.46L5.5 7.55V16c0 1.1.9 2 2 2H13v2H7.5c-2.21 0-4-1.79-4-4V7.55L1.43 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.21 0 4 1.79 4 4v8.45l2.07-1.93 1.36 1.46-4.43 4.14-4.43-4.14 1.36-1.46 2.07 1.93V8c0-1.1-.9-2-2-2z"/></svg>';
   const TG = '<svg viewBox="0 0 24 24" fill="#29a9eb"><path d="M21.9 4.6 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9-8.2c.4-.4-.1-.6-.6-.2L6.3 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.6z"/></svg>';
 
   // header
@@ -359,23 +360,33 @@
   }
 
   // ── views ──
-  let pending = null;
+  let pending = null, pendingPost = null;
   function showErr(m) { $("err").textContent = m; $("err").classList.add("show"); $("field").classList.add("bad"); }
   function clearErr() { $("err").classList.remove("show"); $("field").classList.remove("bad"); }
 
+  function stepsFor() {
+    // repost the exact post they came from (or the drop's own post when they typed a keyword), then follow / join
+    const st = [];
+    if (S.gate && S.gate.repost && pendingPost)
+      st.push({ id: "rp" + pendingPost, icon: RT, t1: "Repost this post", t2: "So the next drop reaches more people", href: "https://x.com/intent/retweet?tweet_id=" + pendingPost });
+    return st.concat(actions);
+  }
+
   function toStep2() {
-    if (!actions.length) return unlock(pending);
+    const steps = stepsFor();
+    if (!steps.length) return unlock(pending);
+    $("t2").lastChild.textContent = steps[0].id.startsWith("rp") ? "2. Repost" : (steps.length === 1 && steps[0].id === "tg" ? "2. Join" : "2. Follow");
     $("s1").classList.add("hide");
     $("s2").classList.remove("hide");
     $("t1").classList.remove("on"); $("t1").classList.add("done");
     $("t2").classList.add("on");
     $("s2hint").innerHTML = "Found it: <b>" + esc(DROPS[pending].title) + "</b>. One last thing, then the files are yours:";
     const done = store.get().acts || {};
-    $("acts").innerHTML = actions.map((a) =>
+    $("acts").innerHTML = steps.map((a) =>
       '<a class="act' + (done[a.id] ? " ok" : "") + '" data-id="' + a.id + '" href="' + esc(a.href) + '" target="_blank" rel="noopener">' +
       '<span class="ic">' + a.icon + '</span><span class="tx"><div class="t1">' + esc(a.t1) + '</div><div class="t2">' + esc(a.t2) + '</div></span>' +
       '<span class="st">' + (done[a.id] ? "DONE ✓" : "OPEN ↗") + "</span></a>").join("");
-    const check = () => { $("go2").disabled = !actions.every((a) => (store.get().acts || {})[a.id]); };
+    const check = () => { $("go2").disabled = !steps.every((a) => (store.get().acts || {})[a.id]); };
     $("acts").querySelectorAll(".act").forEach((el) => el.addEventListener("click", () => {
       const v = store.get(); v.acts = v.acts || {}; v.acts[el.dataset.id] = 1; store.set(v);
       setTimeout(() => { el.classList.add("ok"); el.querySelector(".st").textContent = "DONE ✓"; check(); }, 1200);
@@ -472,6 +483,7 @@
     const d = r.drop || dropFor(r.id);
     if (!d) return showErr("There's no file on that post yet. Paste the link to the post the drop came from.");
     pending = d;
+    pendingPost = r.id || ((DROPS[d] && (DROPS[d].links || []).map(idOf).find(Boolean)) || null);
     const v = store.get();
     if (v.unlocked && v.unlocked[d]) return unlock(d, true);  // already unlocked this one before
     toStep2();
