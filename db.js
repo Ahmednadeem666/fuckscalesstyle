@@ -15,6 +15,52 @@ window.DB = {
   fallback: "blender-mcp",
 
   drops: [
+    // ── Street scam explainer (realistic 3D people in Blender) ──
+    {
+      id: "street-scam",
+      links: [
+        "https://x.com/fuckscales/status/2132434998837797366",
+      ],
+      keywords: [],
+
+      chip: "CLAUDE CODE SKILL",
+      title: "The street scam kit",
+      description:
+        "Those viral 3D \"tourist scam\" shorts. Realistic 3D people act out the friendship bracelet scam (or any street scam) on a blue-sky stage with a glossy teal grid floor and the Eiffel tower behind them, one white word of caption at a time, and a silly punchline at the end. Claude checks how the scam works, writes the script, casts free realistic people, poses them and makes their hands, heads and faces act in Blender, prints your channel name on the scammer's shirt, renders every shot, and cuts the short with captions and sound. All free, no AI credits needed.",
+      media: { video: "drops/street-scam/demo.mp4", poster: "drops/street-scam/demo.jpg", label: "What it makes" },
+      downloads: [
+        { label: "Download street-scam.zip", sub: "The skill + Blender library + avatar fetcher + editor + example", file: "drops/street-scam/street-scam.zip", primary: true, auto: true },
+        { label: "Download the tutorial", sub: "PDF · 4 pages · install, first short, the 5 beats, fixes", file: "drops/street-scam/street-scam-tutorial.pdf" },
+      ],
+      insideTitle: "What's inside",
+      inside: [
+        { name: "SKILL.md", desc: "The workflow: script, cast, shot list, build, checks, render, voice, edit", file: "drops/street-scam/SKILL.md" },
+        { name: "scamkit.py", desc: "Blender: void stage, landmarks, realistic people with poses, IK hands, head looks, talking faces, expressions, shirt print, props, camera recipes", file: "drops/street-scam/scamkit.py" },
+        { name: "fetch_avatars.py", desc: "Downloads only the realistic people you pick (Microsoft Rocketbox, MIT licence)", file: "drops/street-scam/fetch_avatars.py" },
+        { name: "script.md", desc: "The 5-beat formula and 20 scams that make great shorts", file: "drops/street-scam/script.md" },
+        { name: "cut.py", desc: "The editor: vertical cut, one-word captions, SFX and music, loudness", file: "drops/street-scam/cut.py" },
+      ],
+      howtoTitle: "How to use it",
+      howto: [
+        "Download the zip and install Blender + the Scales Blender MCP",
+        "Paste the install prompt into Claude Code",
+        "Type /street-scam and name the scam",
+      ],
+      prompt: {
+        file: "install-prompt.txt",
+        button: "Copy install prompt",
+        text:
+"Set up the street-scam skill from the zip I just downloaded (street-scam.zip in my Downloads folder).\n\n" +
+"1. Unzip it and put the street-scam folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
+"2. Check that ~/.claude/skills/street-scam/SKILL.md exists.\n" +
+"3. Check for Blender 4.2+, git, ffmpeg, and Python 3 with numpy and scipy. List anything missing and ask me before installing it.\n" +
+"4. Check the Scales Blender MCP is connected (blender_status). If not, tell me how to start it.\n" +
+"5. Run: python3 ~/.claude/skills/street-scam/fetch_avatars.py Male_Adult_14 Female_Adult_05\n" +
+"6. Test it: build example/build_bracelet.py in Blender and show me a still of each shot.\n\n" +
+"Then ask me which scam to explain and my channel name, and make a 20 second short with the street-scam skill, showing me the script and cast first.",
+      },
+    },
+
     // ── Motion design studio (product launch ads in code) ──
     {
       id: "motion-design-studio",
