@@ -15,6 +15,49 @@ window.DB = {
   fallback: "blender-mcp",
 
   drops: [
+    // ── Cutaway "how X becomes Y" (Blender). LOCKED until the X post link is added ──
+    {
+      id: "cutaway-build",
+      links: [],
+      keywords: [],
+
+      chip: "CLAUDE CODE SKILL",
+      title: "The cutaway build kit",
+      description:
+        "The \"How a jungle hole becomes the Cu Chi tunnels\" format. The ground is sliced open like a cake: the jungle and people on top, and underneath a hole that grows into a shaft, tunnels, oil lamps, smoke vents, a flood pit and rooms, one big word of caption at a time. Claude checks the real facts, writes the script, lays out the build, digs it in Blender with voids that grow on cue, adds lamps, smoke, water, arrows and labels, renders every shot and cuts the short with captions and sound. All free, no AI credits needed.",
+      media: { video: "drops/cutaway-build/demo.mp4", poster: "drops/cutaway-build/demo.jpg", label: "What it makes" },
+      downloads: [
+        { label: "Download cutaway-build.zip", sub: "The skill + Blender library + people fetcher + editor + example", file: "drops/cutaway-build/cutaway-build.zip", primary: true, auto: true },
+        { label: "Download the tutorial", sub: "PDF · 4 pages · install, first short, the formula, fixes", file: "drops/cutaway-build/cutaway-build-tutorial.pdf" },
+      ],
+      insideTitle: "What's inside",
+      inside: [
+        { name: "SKILL.md", desc: "The workflow: script, layout, shots, build, checks, render, voice, edit", file: "drops/cutaway-build/SKILL.md" },
+        { name: "cutkit.py", desc: "Blender: the sliced ground, jungle, growing shafts, tunnels, rooms and pits, lamps, smoke, water, arrows, labels, props, cameras", file: "drops/cutaway-build/cutkit.py" },
+        { name: "script.md", desc: "The \"how X becomes Y\" formula and 25 topics", file: "drops/cutaway-build/script.md" },
+        { name: "cut.py", desc: "The editor: vertical cut, one-word captions, SFX and music, loudness", file: "drops/cutaway-build/cut.py" },
+      ],
+      howtoTitle: "How to use it",
+      howto: [
+        "Download the zip and install Blender + the Scales Blender MCP",
+        "Paste the install prompt into Claude Code",
+        "Type /cutaway-build and name what becomes what",
+      ],
+      prompt: {
+        file: "install-prompt.txt",
+        button: "Copy install prompt",
+        text:
+"Set up the cutaway-build skill from the zip I just downloaded (cutaway-build.zip in my Downloads folder).\n\n" +
+"1. Unzip it and put the cutaway-build folder in ~/.claude/skills/ (make that folder if it isn't there).\n" +
+"2. Check that ~/.claude/skills/cutaway-build/SKILL.md exists.\n" +
+"3. Check for Blender 4.2+, git, ffmpeg, and Python 3 with numpy and scipy. List anything missing and ask me before installing it.\n" +
+"4. Check the Scales Blender MCP is connected (blender_status). If not, tell me how to start it.\n" +
+"5. Run: python3 ~/.claude/skills/cutaway-build/fetch_avatars.py Construction_Male_07 Construction_Male_02\n" +
+"6. Test it: build example/build_bunker.py in Blender and show me a still of each shot.\n\n" +
+"Then ask me what \"how X becomes Y\" short to make and build a 30 second one with the cutaway-build skill, showing me the script and layout first.",
+      },
+    },
+
     // ── Street scam explainer (realistic 3D people in Blender) ──
     {
       id: "street-scam",
