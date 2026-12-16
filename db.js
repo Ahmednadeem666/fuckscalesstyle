@@ -15,10 +15,12 @@ window.DB = {
   fallback: "blender-mcp",
 
   drops: [
-    // ── Cutaway "how X becomes Y" (Blender). LOCKED until the X post link is added ──
+    // ── Cutaway "how X becomes Y" (Blender) ──
     {
       id: "cutaway-build",
-      links: [],
+      links: [
+        "https://x.com/fuckscales/status/2133207020492992579",
+      ],
       keywords: [],
 
       chip: "CLAUDE CODE SKILL",
